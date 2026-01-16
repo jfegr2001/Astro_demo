@@ -1,11 +1,218 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ManualLayout from "../layouts/ManualLayout.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<ManualLayout>
+	<h1 id="introduccion">Manual de Usuario – ATS BETTERWAY DEVS</h1>
+
+	<section id="que-es">
+		<h2>1. Introducción</h2>
+
+		<h3>1.1 ¿Qué es el ATS?</h3>
+		<p>
+			El ATS (Applicant Tracking System) de BetterWay Devs es un sistema
+			integral diseñado para centralizar y optimizar todas las operaciones
+			de reclutamiento. Su rol principal es facilitar la gestión de
+			candidatos, prospectos y proyectos de manera eficiente y organizada.
+		</p>
+
+		<h3>1.2 Objetivo del ATS</h3>
+		<p>El sistema resuelve los siguientes problemas:</p>
+		<ul>
+			<li>Centralización de información de candidatos</li>
+			<li>Seguimiento de procesos de selección</li>
+			<li>Gestión de comunicaciones</li>
+			<li>Reportes y métricas de reclutamiento</li>
+		</ul>
+
+		<h3>1.3 A quién va dirigido este manual</h3>
+		<ul>
+			<li>
+				<strong>Recruiters</strong> - Usuarios principales del sistema
+			</li>
+			<li><strong>Operations</strong> - Gestión y configuración</li>
+			<li>
+				<strong>Hiring Managers</strong> - Consulta y aprobaciones (si aplica)
+			</li>
+		</ul>
+	</section>
+
+	<section id="login">
+		<h2>2. Login to BetterWay Devs ATS</h2>
+
+		<h3>Objetivo del módulo</h3>
+		<p>
+			Permitir el acceso seguro al ATS, garantizando que cada usuario
+			ingrese con el rol y permisos correctos para operar dentro del
+			sistema.
+		</p>
+
+		<div class="callout info">
+			<strong>📌 Importante:</strong> Este módulo es el punto de entrada a toda
+			la operación del ATS.
+		</div>
+
+		<h3>¿Para qué sirve?</h3>
+		<p>El Login sirve para:</p>
+		<ul>
+			<li>Autenticar al usuario en el sistema</li>
+			<li>Asignar automáticamente permisos según su rol</li>
+			<li>
+				Proteger la información de candidatos, prospectos y proyectos
+			</li>
+		</ul>
+		<p>
+			Sin un login correcto, no es posible operar ninguna funcionalidad
+			del ATS.
+		</p>
+
+		<h3>¿Cómo se usa?</h3>
+		<p>
+			El acceso al ATS se realiza a través de una URL específica,
+			utilizando credenciales personales asignadas por el equipo de
+			Operaciones.
+		</p>
+		<p>
+			Cada usuario debe ingresar con su propio correo y contraseña. El
+			sistema no está diseñado para uso compartido de cuentas.
+		</p>
+
+		<h3>Paso a paso</h3>
+		<ol class="steps-list">
+			<li>
+				Ingresar a la URL del ATS desde el navegador: <code
+					>https://bwats.betterway.dev/login</code>
+			</li>
+			<li>Visualizar la pantalla de Login</li>
+			<li>Ingresar correo electrónico registrado</li>
+			<li>Ingresar contraseña correspondiente</li>
+			<li>Hacer clic en el botón de acceso <strong>SIGN IN</strong></li>
+			<li>
+				Una vez validado, el sistema redirige automáticamente al
+				Dashboard
+			</li>
+		</ol>
+
+		<h3>💡 Tips operativos</h3>
+		<div class="tips-box">
+			<ul>
+				<li>
+					Utilizar siempre un navegador actualizado para evitar
+					errores de carga
+				</li>
+				<li>Guardar la URL del ATS en favoritos para acceso rápido</li>
+				<li>
+					Verificar que el correo ingresado sea exactamente el
+					asignado (sin espacios adicionales)
+				</li>
+				<li>
+					Si el acceso falla, validar primero credenciales antes de
+					escalar el caso
+				</li>
+			</ul>
+		</div>
+
+		<h3>⚠️ Errores a evitar</h3>
+		<div class="warning-box">
+			<ul>
+				<li>Compartir credenciales entre usuarios</li>
+				<li>
+					Intentar ingresar con correos no registrados en el sistema
+				</li>
+				<li>
+					Refrescar la página repetidamente si el login tarda (puede
+					generar bloqueos temporales)
+				</li>
+				<li>Guardar contraseñas en dispositivos compartidos</li>
+			</ul>
+		</div>
+	</section>
+</ManualLayout>
+
+<style>
+	h1 {
+		font-size: 2.2rem;
+		margin-bottom: 2rem;
+	}
+
+	h2 {
+		color: #1a1a2e;
+		margin-top: 3rem;
+	}
+
+	h3 {
+		color: #333;
+		margin-top: 1.5rem;
+		font-size: 1.1rem;
+	}
+
+	ul,
+	ol {
+		line-height: 1.8;
+		margin: 1rem 0;
+	}
+
+	li {
+		margin-bottom: 0.5rem;
+	}
+
+	.callout {
+		background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+		border-left: 4px solid #2196f3;
+		padding: 1rem 1.25rem;
+		border-radius: 0 8px 8px 0;
+		margin: 1.5rem 0;
+	}
+
+	.tips-box {
+		background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+		border-left: 4px solid #4caf50;
+		padding: 1rem 1.25rem;
+		border-radius: 0 8px 8px 0;
+		margin: 1rem 0;
+	}
+
+	.warning-box {
+		background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+		border-left: 4px solid #ff9800;
+		padding: 1rem 1.25rem;
+		border-radius: 0 8px 8px 0;
+		margin: 1rem 0;
+	}
+
+	.tips-box ul,
+	.warning-box ul {
+		margin: 0;
+		padding-left: 1.25rem;
+	}
+
+	.steps-list {
+		counter-reset: step-counter;
+		list-style: none;
+		padding-left: 0;
+	}
+
+	.steps-list li {
+		counter-increment: step-counter;
+		position: relative;
+		padding-left: 3rem;
+		margin-bottom: 1rem;
+	}
+
+	.steps-list li::before {
+		content: counter(step-counter);
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 2rem;
+		height: 2rem;
+		background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+		color: white;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		font-size: 0.85rem;
+	}
+</style>

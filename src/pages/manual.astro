@@ -1,0 +1,57 @@
+---
+import ManualLayout from "../layouts/ManualLayout.astro";
+---
+
+<ManualLayout>
+	<h1 id="introduccion">Manual de Usuario - Super Software</h1>
+
+	<p>
+		Bienvenido al manual oficial de Super Software. Esta documentación te
+		guiará a través de todas las características y funcionalidades de
+		nuestra aplicación.
+	</p>
+
+	<section>
+		<h2 id="instalacion">Instalación</h2>
+		<p>
+			Para instalar Super Software, ejecuta el siguiente comando en tu
+			terminal:
+		</p>
+		<pre><code>npm install super-software</code></pre>
+		<p>Asegúrate de tener Node.js instalado en tu sistema.</p>
+	</section>
+
+	<section>
+		<h2 id="configuracion">Configuración</h2>
+		<p>
+			Crea un archivo de configuración <code>config.json</code> en la raíz de
+			tu proyecto:
+		</p>
+		<pre><code>
+&#123;
+  "apiKey": "TU_API_KEY",
+  "modo": "produccion"
+&#125;
+		</code></pre>
+	</section>
+
+	<section>
+		<h2 id="uso">Uso Básico</h2>
+		<p>Una vez instalado, puedes iniciar la aplicación con:</p>
+		<pre><code>npx super-software start</code></pre>
+		<p>Esto abrirá la interfaz en tu navegador predeterminado.</p>
+	</section>
+
+	<section>
+		<h2>Cómo funcionan las Plantillas en Astro</h2>
+		<p>
+			Esta página es un ejemplo de cómo usar plantillas (Layouts). El
+			archivo <code>src/layouts/ManualLayout.astro</code> define la estructura
+			común (barra lateral, estilos), y esta página (<code
+				>src/pages/manual.astro</code
+			>) solo contiene el contenido específico que se inyecta en el <code
+				>&lt;slot /&gt;</code
+			> del layout.
+		</p>
+	</section>
+</ManualLayout>

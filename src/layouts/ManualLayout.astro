@@ -1,0 +1,169 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <title>Manual de Software</title>
+        <style is:global>
+            :root {
+                --primary-color: #007bff;
+                --primary-hover: #0056b3;
+                --text-color: #333;
+                --text-muted: #6c757d;
+                --bg-color: #ffffff;
+                --header-height: 64px;
+                --border-color: #e9ecef;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: "Inter", system-ui, sans-serif;
+                margin: 0;
+                padding: 0;
+                color: var(--text-color);
+                background-color: var(--bg-color);
+            }
+
+            /* ===== PAGE STRUCTURE ===== */
+            .page-wrapper {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* HEADER - Fixed at top */
+            .site-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: var(--header-height);
+                z-index: 1000;
+            }
+
+            /* BODY - Main content area */
+            .body-wrapper {
+                flex: 1;
+                margin-top: var(--header-height);
+                display: flex;
+                justify-content: center;
+            }
+
+            /* MAIN CONTENT */
+            .content {
+                width: 100%;
+                max-width: 900px;
+                padding: 3rem 2rem;
+                animation: fadeInUp 0.5s ease-out;
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* FOOTER */
+            .site-footer {
+                background-color: #f8f9fa;
+                border-top: 1px solid var(--border-color);
+            }
+
+            /* ===== CONTENT STYLES ===== */
+            h1,
+            h2,
+            h3 {
+                color: #111;
+                font-weight: 700;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                background: linear-gradient(135deg, #1a1a2e, #16213e);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-top: 3rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid var(--border-color);
+            }
+
+            section {
+                margin-bottom: 3rem;
+                scroll-margin-top: calc(var(--header-height) + 2rem);
+            }
+
+            p {
+                line-height: 1.8;
+                color: #444;
+                font-size: 1.05rem;
+            }
+
+            pre {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                color: #e2e8f0;
+                padding: 1.5rem;
+                border-radius: 12px;
+                overflow-x: auto;
+                border: none;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            }
+
+            code {
+                font-family: "Fira Code", "Consolas", monospace;
+                font-size: 0.9rem;
+            }
+
+            p code {
+                background-color: #f1f3f5;
+                padding: 0.2rem 0.5rem;
+                border-radius: 4px;
+                color: #d63384;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-wrapper">
+            <!-- HEADER -->
+            <Header />
+
+            <!-- BODY (Content only, nav is in header now) -->
+            <div class="body-wrapper">
+                <main class="content">
+                    <slot />
+                </main>
+            </div>
+
+            <!-- FOOTER -->
+            <Footer />
+        </div>
+    </body>
+</html>

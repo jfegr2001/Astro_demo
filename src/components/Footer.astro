@@ -1,0 +1,42 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; {year} Super Software Inc. Todos los derechos reservados.</p>
+        <div class="links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Términos de Servicio</a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        background-color: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        padding: 2rem 0;
+        margin-top: auto; /* Push to bottom if content is short */
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .links a {
+        color: #6c757d;
+        text-decoration: none;
+        margin-left: 1rem;
+        transition: color 0.2s ease;
+    }
+    .links a:hover {
+        color: #333;
+    }
+</style>
